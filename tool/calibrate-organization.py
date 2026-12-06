@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exclusive known-broken checks for organizing; always restore all sources."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json
 store=Path('ios/Plenara/JournalStore.swift'); view=Path('ios/Plenara/Organization.swift')

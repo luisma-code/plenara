@@ -179,6 +179,43 @@ source or guidance.
 
 ## External development storage
 
+The physical checkout, including `.git`, tracked assets, the frozen archive,
+reports and verification media, lives at
+`/Volumes/MacExt/DeveloperData/projects/plenara/workspace/plenara`. The original
+`~/Documents/code/plenara` parent is a compatibility symlink. This keeps tracked
+data and Git history off the system drive without replacing tracked files with
+external-only links. The source-only `~/Documents/code/plenara.sh` launcher
+checks the mounted volume identity before entering the checkout, and works from
+any directory. For example, `~/Documents/code/plenara.sh bash tool/precheck.sh`.
+Regenerate it with `python3 -B tool/storage_paths.py install-launcher`.
+
+`tool/storage_paths.py` owns storage paths and environment settings. Shell,
+Python and Node entry points use it before producing output. It routes temporary
+files, Python bytecode, browser profiles, package caches, XcodeGen's cache and
+build outputs to MacExt, and rejects internal checkout/tool paths. Shared tools
+(Xcode, Chrome, XcodeGen and the Node/Python runtime) live under
+`/Volumes/MacExt/DeveloperData/shared/tools`; shared caches use
+`/Volumes/MacExt/DeveloperData/Caches`. Inline shell Python was extracted into
+source files so the shell does not stage large here-documents internally.
+The source-only launcher bootstraps with the external Python executable before
+any Apple tool shim runs. `xcrun_db` explicitly selects an external cache,
+verified with `xcrun --show-cache-path` and a real SDK compiler lookup; `TMPDIR`
+alone does not redirect that cache. Shell entry points locate themselves
+without invoking Git or Python shims before storage configuration.
+Xcrun atomically replaces a cache-file symlink, so a file alias is not used for
+its future writes. The explicit environment setting is required. Xcode's automatic
+failure-diagnostic helper was observed launching a shim without that override.
+The runner disables that automatic collector, retains the complete xcresult,
+and uses `tool/collect-simulator-failure.py` for bounded log and post-run screen
+collection directly into external `logs/native-failures`. Test failures retain
+their original exit status even if extra evidence collection fails.
+The resolver also checks the actual destinations of shared cache, log,
+DerivedData, device-support and signing-key aliases. Signing and App Store
+Connect use the explicit external key path; the original private key aliases
+remain compatible. Credential copies were compared privately in memory, then
+verified with a real signed export and authenticated build-status read before
+their internal originals were removed.
+
 `.build` resolves to `/Volumes/MacExt/DeveloperData/projects/plenara/build` and
 `.tmp` to `/Volumes/MacExt/DeveloperData/projects/plenara/tmp`. The mounted drive
 UUID is `2B4972AC-6571-4862-9042-46B7AB6006A2`. A missing drive must fail rather
@@ -195,22 +232,39 @@ The older iOS 26.5 compatibility simulator remains
 `BB42F29A-928B-4B9E-BD39-160B70249D4F`, in the system device set with its data
 linked to MacExt after an offline byte-verified copy and successful boot. The
 smaller iPhone SE (3rd generation) remains
-`A7DB6C2C-908E-40CB-AB9D-63270EB0275B` in the system set. Set both simulator
+`A7DB6C2C-908E-40CB-AB9D-63270EB0275B` in the system set. Both complete profile
+directories, including metadata and app state, resolve through compatibility
+links to `projects/plenara/legacy-simulator-devices` on MacExt. Set both simulator
 overrides explicitly when selecting one of those targets.
 
 With Xcode 27.2, external simulator creation and boot succeed. The SDK rebuild's
 [verification record](../verification/sdk27/update.md) records consumer checks
-and cleanup. The native runner requires external data by default.
-`PLENARA_ALLOW_INTERNAL_SIMULATOR=1` remains an explicit operator override, never
-a fallback: Luis authorized it only for the compact Home build-1009 release on
-November 25, 2026. A future internal-storage exception requires authorization
-for that workflow.
+and cleanup. The native runner requires both the profile and data on MacExt.
+The former release-specific internal simulator override has been removed.
 
 Xcode 27.2's Foundation exporter ignores `TMPDIR` for its temporary distribution
-log bundle. After export exits, `tool/retain-distribution-logs.py` verifies every
-copied file and link before removing that internal original and retaining the
-logs on MacExt. It reuses the mounted-volume and output-link checks. The deploy
-helper runs the log guard's three tests before building. This confines retained
-logs to MacExt; Apple still creates the temporary bundle internally during export.
+log bundle. The deploy helper sets `-IDEDistributionLogDirectory=PATH` and
+`-IDEDistributionDirectory=PATH` before export, with absolute external paths.
+The equals syntax is required; separate option/value arguments are rejected.
+An actual signed build-1010 export verified that the log bundle was created
+directly on MacExt. After export exits, `tool/retain-distribution-logs.py` rejects
+an internal source and verifies every copied entry during external consolidation.
+Apple's security and network components still use macOS-managed per-user
+temporary files (`cms~~~*` and `CFNetworkDownload_*.tmp`) during export; those
+were observed in the actual distribution logs. The directory options above do
+not relocate that OS-managed storage. It cannot be moved while other applications
+are writing to it. This remains a platform storage boundary, alongside Apple's
+protected installed simulator runtime images; it is not an approved exception
+to the all-data rule.
 The SDK gate separately checks the final IPA metadata and actual executable load
 commands before Apple validation/upload.
+
+The December storage migration is not yet fully complete. See the
+[storage report](../verification/storage-migration/report.md) for protected
+originals and remaining OS-managed stores. `tool/finish-protected-storage.py`
+requires an administrator account, refuses active consumers or changed copies,
+and preserves forbidden Finder metadata privately before removing only those
+attributes from the external Chrome copy. This follows
+[Apple QA1940](https://developer.apple.com/library/archive/qa/qa1940/_index.html);
+strict signatures must pass before originals are removed. The current account's
+metadata-removal attempt was denied by macOS, so this repair is not yet verified.

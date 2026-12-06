@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exercise interruption with a fake runner in an isolated temporary repository."""
+from storage_paths import configure_storage
+configure_storage()
 import ast, json, os, signal, subprocess, sys, tempfile, time, unittest
 from pathlib import Path
 

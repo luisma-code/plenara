@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Export reviewed screenshots and provenance from the complete native gate."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json,hashlib,shutil
 result=Path('.tmp/latest-full-native-result.txt').read_text().strip()

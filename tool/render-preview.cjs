@@ -1,4 +1,5 @@
-const sharp=require('sharp');
+const storage = require('./storage.cjs');
+const sharp=storage.requireExternal('sharp');
 const fs=require('node:fs');
 const width=2640,height=2110;
 const frame=Buffer.from(`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#e9e5e6"/><text x="70" y="110" fill="#302c39" font-family="Georgia,serif" font-size="72">Plenara</text><text x="70" y="173" fill="#716b78" font-family="Helvetica,sans-serif" font-size="29">A little closer to the people in your life.</text><text x="70" y="250" fill="#65516f" font-family="Helvetica,sans-serif" font-size="24" letter-spacing="3">01  STAY CLOSE</text><text x="925" y="250" fill="#65516f" font-family="Helvetica,sans-serif" font-size="24" letter-spacing="3">02  YOUR PEOPLE</text><text x="1780" y="250" fill="#65516f" font-family="Helvetica,sans-serif" font-size="24" letter-spacing="3">03  BEFORE YOU CATCH UP</text><text x="70" y="2055" fill="#716b78" font-family="Helvetica,sans-serif" font-size="25">IPHONE DESIGN PROPOSAL  /  OCTOBER 2026  /  FICTIONAL PEOPLE</text></svg>`);

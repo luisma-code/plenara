@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Prove a corrupted copy cannot authorize deletion of its original."""
+from storage_paths import configure_storage
+configure_storage()
 import importlib.util
 from pathlib import Path
 import tempfile
@@ -11,6 +13,11 @@ spec.loader.exec_module(module)
 
 
 class DistributionLogTests(unittest.TestCase):
+    def test_internal_export_logs_are_rejected_before_any_copy(self):
+        from storage_paths import StorageError
+        with self.assertRaisesRegex(StorageError, 'must resolve under MacExt'):
+            module.validate_source(Path('/tmp/Plenara_internal.xcdistributionlogs'), Path('/tmp'))
+
     def test_source_guard_rejects_a_different_parent(self):
         with tempfile.TemporaryDirectory(dir=".tmp") as directory:
             root = Path(directory).resolve(); allowed = root/'system-temp'; allowed.mkdir()

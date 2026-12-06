@@ -1,0 +1,22 @@
+[
+  {
+    "control": "non-atomic-launcher",
+    "rejected": true,
+    "output": "F\n======================================================================\nFAIL: test_failed_launcher_replacement_keeps_existing_source (__main__.StorageTests.test_failed_launcher_replacement_keeps_existing_source)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Volumes/MacExt/DeveloperData/projects/plenara/storage-migration/2026-12-05/boundary-controls/test_storage_paths.py\", line 26, in test_failed_launcher_replacement_keeps_existing_source\n    with self.assertRaisesRegex(StorageError, 'existing source was not changed'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: StorageError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.698s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "control": "internal-path-bypass",
+    "rejected": true,
+    "output": "F\n======================================================================\nFAIL: test_system_drive_is_rejected (__main__.StorageTests.test_system_drive_is_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Volumes/MacExt/DeveloperData/projects/plenara/storage-migration/2026-12-05/boundary-controls/test_storage_paths.py\", line 48, in test_system_drive_is_rejected\n    with self.assertRaises(StorageError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: StorageError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.405s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "control": "missing-volume-bypass",
+    "rejected": true,
+    "output": "F\n======================================================================\nFAIL: test_missing_volume_fails_without_creating_a_path (__main__.StorageTests.test_missing_volume_fails_without_creating_a_path)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Volumes/MacExt/DeveloperData/projects/plenara/storage-migration/2026-12-05/boundary-controls/test_storage_paths.py\", line 41, in test_missing_volume_fails_without_creating_a_path\n    with self.assertRaisesRegex(StorageError, 'no internal fallback'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: StorageError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.060s\n\nFAILED (failures=1)\n"
+  },
+  {
+    "control": "restored-external-storage",
+    "passed": true,
+    "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 1.062s\n\nOK\n"
+  }
+]

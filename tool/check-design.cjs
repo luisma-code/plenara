@@ -1,5 +1,6 @@
+const storage = require('./storage.cjs');
 /* Design-only browser journeys. No native app, contact access, or billed calls. */
-const {chromium}=require('playwright');
+const {chromium}=storage.requireExternal('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
@@ -9,7 +10,7 @@ const scenario=process.env.PLENARA_SCENARIO||'all';
 const capture=process.argv.includes('--capture');
 async function run(){
  console.log('Prototype SHA-256:',crypto.createHash('sha256').update(fs.readFileSync(source)).digest('hex'));
- const browser=await chromium.launch({headless:true,channel:'chrome'});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.PLENARA_CHROME});
  try{
   async function check(name,fn){
    if(scenario!=='all'&&scenario!==name)return;

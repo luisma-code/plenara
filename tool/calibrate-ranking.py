@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exclusive failure controls; restore sources before rebuilding the delivery candidate."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess, json, shutil
 model = Path('ios/Plenara/Models.swift')

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce the inherited-search-keyboard fault and restore production source."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json
 p=Path('ios/Plenara/Organization.swift'); original=p.read_bytes()

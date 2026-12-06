@@ -1,0 +1,34 @@
+[
+  {
+    "device": "A7DB6C2C-908E-40CB-AB9D-63270EB0275B",
+    "profile": "/Volumes/MacExt/DeveloperData/projects/plenara/legacy-simulator-devices/A7DB6C2C-908E-40CB-AB9D-63270EB0275B",
+    "appContainers": [
+      "/Volumes/MacExt/DeveloperData/projects/plenara/legacy-simulator-devices/A7DB6C2C-908E-40CB-AB9D-63270EB0275B/data/Containers/Data/Application/7F3D36FF-31FF-4988-B21B-3BC90DAE4DAC"
+    ],
+    "allExternal": true
+  },
+  {
+    "device": "BB42F29A-928B-4B9E-BD39-160B70249D4F",
+    "profile": "/Volumes/MacExt/DeveloperData/projects/plenara/legacy-simulator-devices/BB42F29A-928B-4B9E-BD39-160B70249D4F",
+    "appContainers": [
+      "/Volumes/MacExt/DeveloperData/projects/plenara/simulators/BB42F29A-928B-4B9E-BD39-160B70249D4F/data/Containers/Data/Application/29019D5C-19B0-4712-89E8-1135E83B9DD5"
+    ],
+    "allExternal": true
+  },
+  {
+    "device": "BB42F29A-928B-4B9E-BD39-160B70249D4F",
+    "profile": "/Volumes/MacExt/DeveloperData/projects/plenara/simulators/BB42F29A-928B-4B9E-BD39-160B70249D4F",
+    "appContainers": [
+      "/Volumes/MacExt/DeveloperData/projects/plenara/simulators/BB42F29A-928B-4B9E-BD39-160B70249D4F/data/Containers/Data/Application/29019D5C-19B0-4712-89E8-1135E83B9DD5"
+    ],
+    "allExternal": true
+  },
+  {
+    "device": "24BF69CD-E43A-4D88-80ED-BBCFD6798C32",
+    "profile": "/Volumes/MacExt/DeveloperData/projects/plenara/simulators/24BF69CD-E43A-4D88-80ED-BBCFD6798C32",
+    "appContainers": [
+      "/Volumes/MacExt/DeveloperData/projects/plenara/simulators/24BF69CD-E43A-4D88-80ED-BBCFD6798C32/data/Containers/Data/Application/5C69A4C0-7A1C-429A-B10F-3F900ABFAC21"
+    ],
+    "allExternal": true
+  }
+]

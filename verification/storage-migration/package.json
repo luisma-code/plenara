@@ -1,0 +1,15 @@
+{
+  "CFBundleVersion": "1010",
+  "CFBundleShortVersionString": "1.0.0",
+  "CFBundleIdentifier": "com.plenara.plenaraApp",
+  "DTSDKName": "iphoneos27.2",
+  "DTXcodeBuild": "27B52",
+  "MinimumOSVersion": "18.0",
+  "UIDeviceFamily": [
+    1
+  ],
+  "binarySDKs": [
+    "27.2"
+  ],
+  "ipaSHA256": "a79c342fe3feaa3996a8330e4b26487c47207c9e3fa0881c9b100de2ea03be00"
+}

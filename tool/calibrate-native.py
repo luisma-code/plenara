@@ -2,6 +2,8 @@
 """Exclusive broken-candidate control. Restores sources even when the run fails.
 Never run alongside a build, install, or another verification job.
 """
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,re,json
 paths=[Path('ios/Plenara')/p for p in ['Models.swift','JournalStore.swift','ContactsImport.swift','PlenaraApp.swift','Notifications.swift']]

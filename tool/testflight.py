@@ -6,9 +6,11 @@ python3 tool/testflight.py distribute BUILD
 python3 tool/testflight.py release BUILD  # wait, distribute, confirm testing
 Credentials stay outside the repository. JWTs are never printed.
 """
+from storage_paths import configure_storage, AUTH_KEY, require_external
+configure_storage()
 import base64, json, time, subprocess, urllib.request, urllib.error, urllib.parse, os, sys, tempfile
 
-KEY = os.path.expanduser("~/.appstoreconnect/private_keys/AuthKey_AQMT4FFHKW.p8")
+KEY = str(require_external(AUTH_KEY))
 KID, ISS = "AQMT4FFHKW", "12ee92f1-bd97-4747-bc50-87c476d9eb9b"
 APP_ID = "6795650460"
 BUNDLE_ID = "com.plenara.plenaraApp"

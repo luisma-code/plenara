@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exclusive production faults, with source restoration even on interruption."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import json, os, signal, subprocess, sys, time
 

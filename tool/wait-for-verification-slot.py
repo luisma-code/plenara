@@ -1,4 +1,6 @@
 """Wait for observed Xcode workload exits before resource-guarded testing."""
+from storage_paths import configure_storage
+configure_storage()
 import subprocess,select
 while True:
  rows=subprocess.check_output(['ps','-axo','pid=,comm='],text=True).splitlines()

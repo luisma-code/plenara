@@ -4,3 +4,6 @@ archive/*/local-worktree/
 .build/
 *.xcuserstate
 xcuserdata/
+
+__pycache__/
+*.pyc

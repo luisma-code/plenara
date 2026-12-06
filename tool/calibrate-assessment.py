@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Reject an ineffective assessment filter through the actual Organize UI."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess, json, shutil
 view = Path('ios/Plenara/Organization.swift')

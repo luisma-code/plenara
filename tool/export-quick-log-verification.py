@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Save captures and build provenance from the completed Release precheck."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import hashlib, json, shutil, subprocess
 result = Path('.tmp/latest-full-native-result.txt').read_text().strip()

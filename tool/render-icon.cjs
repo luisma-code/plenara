@@ -1,5 +1,6 @@
+const storage = require('./storage.cjs');
 // The icon extends the approved app palette and six-part botanical motif.
-const sharp = require('sharp');
+const sharp = storage.requireExternal('sharp');
 const fs = require('node:fs');
 const folder = 'ios/Plenara/Assets.xcassets/AppIcon.appiconset';
 const artwork = (dark=false) => fs.readFileSync(`design/icon/plenara${dark ? '-dark' : ''}.svg`);

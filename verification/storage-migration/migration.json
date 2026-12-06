@@ -1,0 +1,249 @@
+{
+  "recordedAt": "2026-12-05T21:51:05.872034-08:00",
+  "moves": [
+    {
+      "name": "bb-copy",
+      "source": "/Users/luisma.code/Library/Developer/CoreSimulator/Devices/BB42F29A-928B-4B9E-BD39-160B70249D4F",
+      "destination": "/Volumes/MacExt/DeveloperData/projects/plenara/legacy-simulator-devices/BB42F29A-928B-4B9E-BD39-160B70249D4F",
+      "files": 2,
+      "logicalBytes": 3151,
+      "initialAllocatedBytes": 8192,
+      "removedInternalAllocationBytes": 8192,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": {
+        "CoreSimulatorBootstatusFinished": true,
+        "metadataReadAndWrittenByCoreSimulator": true,
+        "scope": "Two metadata files and existing data symlink; app data was already external and was not recopied",
+        "appReopen": "timed out; not claimed",
+        "restoredShutdown": true
+      }
+    },
+    {
+      "name": "checkout-copy",
+      "source": "/Users/luisma.code/Documents/code/plenara",
+      "destination": "/Volumes/MacExt/DeveloperData/projects/plenara/workspace",
+      "files": 1861,
+      "logicalBytes": 200109541,
+      "initialAllocatedBytes": 204795904,
+      "removedInternalAllocationBytes": 204795904,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "git fsck --full",
+        "926 archived members decoded and SHA verified",
+        "110 PNGs decoded by Pillow",
+        "external XcodeGen generated the actual project",
+        "headless Chrome opened and exercised actual prototype"
+      ]
+    },
+    {
+      "name": "chrome-copy",
+      "source": "/Applications/Google Chrome.app",
+      "destination": "/Volumes/MacExt/DeveloperData/shared/tools/Google Chrome.app",
+      "files": 703,
+      "logicalBytes": 1570874873,
+      "initialAllocatedBytes": 1583443968,
+      "removedInternalAllocationBytes": 0,
+      "internalOriginalRetained": true,
+      "copyVerified": true,
+      "consumerVerified": [
+        "six actual prototype workflows through copied Chrome executable"
+      ]
+    },
+    {
+      "name": "com.apple.dt.xcodebuild-copy",
+      "source": "/Users/luisma.code/Library/Caches/com.apple.dt.xcodebuild",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/com.apple.dt.xcodebuild",
+      "files": 3,
+      "logicalBytes": 1849432,
+      "initialAllocatedBytes": 2211840,
+      "removedInternalAllocationBytes": 2211840,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "SQLite quick_check through alias",
+        "External Xcode version and signed archive export; WAL writes landed externally"
+      ]
+    },
+    {
+      "name": "coresimulator-cache-copy",
+      "source": "/Users/luisma.code/Library/Developer/CoreSimulator/Caches",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/CoreSimulator",
+      "files": 0,
+      "logicalBytes": 0,
+      "initialAllocatedBytes": 0,
+      "removedInternalAllocationBytes": 0,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "CoreSimulator device enumeration after cache alias relocation"
+      ]
+    },
+    {
+      "name": "credentials-copy",
+      "source": "/Users/luisma.code/.appstoreconnect-private",
+      "destination": "/Volumes/MacExt/DeveloperData/credentials/appstoreconnect",
+      "files": 2,
+      "logicalBytes": 514,
+      "initialAllocatedBytes": 8192,
+      "removedInternalAllocationBytes": 8192,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "Actual signed Xcode export with explicit external authentication key",
+        "Read-only App Store Connect build-1010 status through compatibility alias"
+      ]
+    },
+    {
+      "name": "homebrew-cache-copy",
+      "source": "/Users/luisma.code/Library/Caches/Homebrew",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/Homebrew",
+      "files": 2858,
+      "logicalBytes": 54994126,
+      "initialAllocatedBytes": 61325312,
+      "removedInternalAllocationBytes": 61325312,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "Installed Homebrew cache-location query with explicit external cache/log/temp settings"
+      ]
+    },
+    {
+      "name": "homebrew-logs-copy",
+      "source": "/Users/luisma.code/Library/Logs/Homebrew",
+      "destination": "/Volumes/MacExt/DeveloperData/Logs/Homebrew",
+      "files": 1,
+      "logicalBytes": 150379,
+      "initialAllocatedBytes": 151552,
+      "removedInternalAllocationBytes": 151552,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "Installed Homebrew cache-location query with explicit external cache/log/temp settings"
+      ]
+    },
+    {
+      "name": "playwright-copy",
+      "source": "/Users/luisma.code/Library/Caches/ms-playwright",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/ms-playwright",
+      "files": 6871,
+      "logicalBytes": 297296562,
+      "initialAllocatedBytes": 311136256,
+      "removedInternalAllocationBytes": 311136256,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": {
+        "ffmpegJPEGToWebM": true,
+        "webkitBinaryAndFrameworksLoaded": true,
+        "webkitPageRoundtrip": "not established; stopped idle harness"
+      }
+    },
+    {
+      "name": "python-cache-copy",
+      "source": "/Users/luisma.code/Library/Caches/com.apple.python",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/com.apple.python",
+      "files": 12150,
+      "logicalBytes": 132890596,
+      "initialAllocatedBytes": 160624640,
+      "removedInternalAllocationBytes": 160624640,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "Actual Python stdlib import and newly written bytecode resolved externally through old cache alias"
+      ]
+    },
+    {
+      "name": "runtime-copy",
+      "source": "/Users/luisma.code/.cache/codex-runtimes",
+      "destination": "/Volumes/MacExt/DeveloperData/shared/tools/codex-runtimes",
+      "files": 18653,
+      "logicalBytes": 1290022039,
+      "initialAllocatedBytes": 1337315328,
+      "removedInternalAllocationBytes": 1337315328,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": true
+    },
+    {
+      "name": "se-copy",
+      "source": "/Users/luisma.code/Library/Developer/CoreSimulator/Devices/A7DB6C2C-908E-40CB-AB9D-63270EB0275B",
+      "destination": "/Volumes/MacExt/DeveloperData/projects/plenara/legacy-simulator-devices/A7DB6C2C-908E-40CB-AB9D-63270EB0275B",
+      "files": 11089,
+      "logicalBytes": 2307709062,
+      "initialAllocatedBytes": 2323169280,
+      "removedInternalAllocationBytes": 2268545024,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": {
+        "boot": true,
+        "appContainerResolvedExternally": true,
+        "savedJournalOpenedWritable": true,
+        "savedJournalBytesUnchanged": true,
+        "journalsCompared": 2,
+        "rssKiB": 238992
+      }
+    },
+    {
+      "name": "swift-frontend-copy",
+      "source": "/Users/luisma.code/Library/Caches/swift-frontend",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/swift-frontend",
+      "files": 3,
+      "logicalBytes": 209672,
+      "initialAllocatedBytes": 217088,
+      "removedInternalAllocationBytes": 217088,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "External Xcode version through configured environment",
+        "SQLite quick_check through compatibility path"
+      ]
+    },
+    {
+      "name": "xcode-copy",
+      "source": "/Applications/Xcode.app",
+      "destination": "/Volumes/MacExt/DeveloperData/shared/tools/Xcode.app",
+      "files": 126028,
+      "logicalBytes": 10348726784,
+      "initialAllocatedBytes": 4008333312,
+      "removedInternalAllocationBytes": 0,
+      "internalOriginalRetained": true,
+      "copyVerified": true,
+      "consumerVerified": [
+        "version 27.2/27B52",
+        "deep strict codesign verification",
+        "actual signed build-1010 export",
+        "Release simulator build-for-testing"
+      ]
+    },
+    {
+      "name": "xcodegen-copy",
+      "source": "/opt/homebrew/Cellar/xcodegen/2.46.0",
+      "destination": "/Volumes/MacExt/DeveloperData/shared/tools/xcodegen",
+      "files": 38,
+      "logicalBytes": 7380514,
+      "initialAllocatedBytes": 7520256,
+      "removedInternalAllocationBytes": 7520256,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": true
+    },
+    {
+      "name": "xcrun-cache-copy",
+      "source": "/var/folders/w6/7h7tcyq174ggtk9_vy5sjhbm0000gq/T/xcrun_db",
+      "destination": "/Volumes/MacExt/DeveloperData/Caches/xcrun/default_db",
+      "files": 1,
+      "logicalBytes": 19071,
+      "initialAllocatedBytes": 20480,
+      "removedInternalAllocationBytes": 20480,
+      "internalOriginalRetained": false,
+      "copyVerified": true,
+      "consumerVerified": [
+        "Actual compiler lookup with explicit external xcrun_db; default file unchanged during lookup"
+      ]
+    }
+  ],
+  "removedInternalAllocationBytes": 4353880064,
+  "protectedOriginalAllocationBytes": 5591777280,
+  "systemDriveFreeBytes": 115662848
+}

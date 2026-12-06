@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Retain Xcode's completed Foundation-temp logs on MacExt after export exits."""
+"""Verify and consolidate completed logs that Xcode wrote directly to MacExt."""
+from storage_paths import configure_storage, require_external, BASE
+configure_storage()
 import hashlib
 import json
 import os
@@ -31,6 +33,8 @@ def verify_copy(source, destination):
 
 
 def validate_source(source, system_temp):
+    require_external(source)
+    require_external(system_temp)
     if (source.is_symlink() or source.resolve().parent != system_temp or
             not source.name.startswith('Plenara_') or not source.is_dir() or
             source.stat().st_uid != os.getuid()):
@@ -45,12 +49,9 @@ def retain(log):
     if len(paths) != 1:
         raise ValueError('Expected one completed Plenara distribution-log bundle')
     source = Path(paths.pop())
-    # Python does not expose Darwin's symbolic confstr alias; use the verified
-    # system getconf query, which agrees with Foundation's temporary directory.
-    system_temp = Path(subprocess.check_output(
-        ['/usr/bin/getconf', 'DARWIN_USER_TEMP_DIR'], text=True).strip()).resolve()
+    system_temp = Path('.tmp/testflight/distribution-source').resolve()
     validate_source(source, system_temp)
-    external = Path('/Volumes/MacExt/DeveloperData/projects/plenara/tmp')
+    external = BASE / 'tmp'
     if not Path('.tmp').is_symlink() or not Path('.tmp').is_dir() or Path('.tmp').resolve() != external:
         raise ValueError('MacExt temporary storage is required')
     destination = external / 'testflight/distribution-logs'
@@ -71,7 +72,7 @@ def retain(log):
     return {'source': str(source), 'destination': str(destination),
             'verifiedFiles': sum(v[0] == 'file' for v in entries.values()),
             'verifiedBytes': sum(v[1] for v in entries.values() if v[0] == 'file'),
-            'internalOriginalRemoved': not source.exists()}
+            'externalWorkingOriginalRemoved': not source.exists()}
 
 
 if __name__ == '__main__':

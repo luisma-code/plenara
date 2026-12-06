@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Retain selected full-device captures and the final Release receipts."""
+from storage_paths import configure_storage, require_external
+configure_storage()
 from pathlib import Path
 import hashlib
 import json
@@ -9,6 +11,7 @@ import subprocess
 
 result = Path('.tmp/latest-full-native-result.txt').read_text().strip()
 dest = Path(os.environ.get('PLENARA_VERIFICATION_DIR', 'verification/compact-home'))
+require_external(dest)
 dest.mkdir(exist_ok=True)
 scratch = Path('.tmp/compact-final-attachments')
 if scratch.exists():

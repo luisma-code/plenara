@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Delivery only: build a signed Release app, then install. Never launch or test.
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(/usr/bin/dirname "${BASH_SOURCE[0]}")/.."
 source tool/require-storage.sh
 mkdir -p .tmp .build
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_AQMT4FFHKW.p8"
+rm -rf .tmp/phone-build-result.xcresult
+KEY_PATH="$PLENARA_AUTH_KEY_PATH"
 PHONE_ID=D79FABC7-9CA8-5170-AF1F-58FB541002B6
-(cd ios && xcodegen generate)
+(cd ios && "$PLENARA_XCODEGEN" generate --cache-path "$PLENARA_XCODEGEN_CACHE")
 xcodebuild -project ios/Plenara.xcodeproj -scheme Plenara -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath .build/phone \
+  -resultBundlePath .tmp/phone-build-result.xcresult \
   -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
   -authenticationKeyID AQMT4FFHKW \
   -authenticationKeyIssuerID 12ee92f1-bd97-4747-bc50-87c476d9eb9b \

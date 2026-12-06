@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exclusive negative controls for upgrade preservation and independent axes."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json
 paths=[Path('ios/Plenara/JournalStore.swift'),Path('ios/Plenara/Models.swift')]

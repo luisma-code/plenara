@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the guard against the real simulator app, without a large allocation."""
+from storage_paths import configure_storage
+configure_storage()
 import subprocess,os,time,csv,json
 from pathlib import Path
 from simulator_config import command, settings

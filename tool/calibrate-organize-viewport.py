@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Prove the two repaired viewport journeys fail when their real actions stop."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import json,subprocess
 p=Path('ios/Plenara/HomeView.swift'); original=p.read_bytes()

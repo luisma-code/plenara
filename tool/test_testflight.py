@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Release orchestration: only Apple-confirmed group availability is success."""
+from storage_paths import configure_storage
+configure_storage()
 import contextlib
 import io
 from pathlib import Path

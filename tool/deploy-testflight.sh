@@ -1,65 +1,37 @@
 #!/usr/bin/env bash
 # Explicit TestFlight upload. Does not launch or install on a physical phone.
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+cd "$(/usr/bin/dirname "${BASH_SOURCE[0]}")/.."
 source tool/require-storage.sh
 python3 tool/test_distribution_logs.py
-export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_AQMT4FFHKW.p8"
+KEY_PATH="$PLENARA_AUTH_KEY_PATH"
 mkdir -p .tmp/testflight .build/testflight-candidate
 # A prior upload receipt must not appear to describe the current run.
 rm -f .tmp/testflight/archive.log .tmp/testflight/export.log .tmp/testflight/validate.log .tmp/testflight/upload.log .tmp/testflight/package.json
+rm -rf .tmp/testflight/archive-result.xcresult .tmp/testflight/export-result.xcresult
 python3 tool/testflight.py status
-(cd ios && xcodegen generate)
+(cd ios && "$PLENARA_XCODEGEN" generate --cache-path "$PLENARA_XCODEGEN_CACHE")
 xcodebuild -project ios/Plenara.xcodeproj -scheme Plenara -configuration Release \
   -destination 'generic/platform=iOS' -archivePath .build/testflight-candidate/Plenara.xcarchive \
   -derivedDataPath .build/testflight-derived -allowProvisioningUpdates \
+  -resultBundlePath .tmp/testflight/archive-result.xcresult \
   -authenticationKeyPath "$KEY_PATH" -authenticationKeyID AQMT4FFHKW \
   -authenticationKeyIssuerID 12ee92f1-bd97-4747-bc50-87c476d9eb9b \
   archive > .tmp/testflight/archive.log 2>&1
-python3 - <<'PY'
-import plistlib
-plistlib.dump({'method':'app-store-connect','destination':'export','teamID':'7V63BZ39HU',
-              'signingStyle':'automatic','manageAppVersionAndBuildNumber':False,
-              'uploadSymbols':True},open('.tmp/testflight/ExportOptions.plist','wb'))
-PY
+python3 tool/write-export-options.py
 xcodebuild -exportArchive -archivePath .build/testflight-candidate/Plenara.xcarchive \
   -exportPath .build/testflight-candidate/export -exportOptionsPlist .tmp/testflight/ExportOptions.plist \
+  -IDEDistributionLogDirectory="$PWD/.tmp/testflight/distribution-source" \
+  -IDEDistributionDirectory="$PWD/.tmp/testflight/distribution-work" \
+  -resultBundlePath .tmp/testflight/export-result.xcresult \
   -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" \
   -authenticationKeyID AQMT4FFHKW \
   -authenticationKeyIssuerID 12ee92f1-bd97-4747-bc50-87c476d9eb9b \
   > .tmp/testflight/export.log 2>&1
-# Foundation ignores TMPDIR here. Export has exited; verify and move its
-# completed log bundle to MacExt before removing the internal original.
+# Verify the exporter used its explicit external logging location.
 python3 tool/retain-distribution-logs.py .tmp/testflight/export.log > .tmp/testflight/distribution-logs.json
 SDK_VERSION=$(xcrun --sdk iphoneos --show-sdk-version)
-python3 - "$SDK_VERSION" .build/testflight-candidate/export/Plenara.ipa > .tmp/testflight/package.json <<'PYSDK'
-import hashlib, json, plistlib, re, shutil, subprocess, sys, tempfile
-from pathlib import Path
-from zipfile import ZipFile
-sdk, ipa = sys.argv[1:]
-with ZipFile(ipa) as package:
-    prefix = 'Payload/Plenara.app/'
-    info = plistlib.loads(package.read(prefix + 'Info.plist'))
-    if info['DTSDKName'] != 'iphoneos' + sdk:
-        raise SystemExit('SDK mismatch: exported package does not use the selected iPhone SDK.')
-    with tempfile.TemporaryDirectory(prefix='iphone-sdk-', dir='.tmp') as scratch:
-        binary = Path(scratch) / 'Plenara'
-        with package.open(prefix + info['CFBundleExecutable']) as src, binary.open('wb') as dst:
-            shutil.copyfileobj(src, dst, 1024 * 1024)
-        commands = subprocess.check_output(['xcrun', 'vtool', '-show-build', str(binary)], text=True)
-        binary_sdks = re.findall(r'^\s*sdk\s+(\S+)', commands, re.M)
-        platforms = re.findall(r'^\s*platform\s+(\S+)', commands, re.M)
-        if not binary_sdks or not platforms or any(value != sdk for value in binary_sdks) or any(value != 'IOS' for value in platforms):
-            raise SystemExit('SDK mismatch: executable load commands do not match the selected iPhone SDK.')
-receipt = {key: info.get(key) for key in ['CFBundleVersion', 'CFBundleShortVersionString', 'CFBundleIdentifier', 'DTSDKName', 'DTXcodeBuild', 'MinimumOSVersion', 'UIDeviceFamily']}
-digest = hashlib.sha256()
-with open(ipa, 'rb') as src:
-    for chunk in iter(lambda: src.read(1024 * 1024), b''):
-        digest.update(chunk)
-receipt.update({'binarySDKs': binary_sdks, 'ipaSHA256': digest.hexdigest()})
-print(json.dumps(receipt, indent=2))
-PYSDK
+python3 tool/check-package-sdk.py "$SDK_VERSION" .build/testflight-candidate/export/Plenara.ipa > .tmp/testflight/package.json
 xcrun altool --validate-app --type ios -f .build/testflight-candidate/export/Plenara.ipa \
   --apiKey AQMT4FFHKW --apiIssuer 12ee92f1-bd97-4747-bc50-87c476d9eb9b \
   > .tmp/testflight/validate.log 2>&1
@@ -71,10 +43,6 @@ rm -rf .build/testflight-replaced
 xcrun altool --upload-app --type ios -f .build/testflight/export/Plenara.ipa \
   --apiKey AQMT4FFHKW --apiIssuer 12ee92f1-bd97-4747-bc50-87c476d9eb9b \
   > .tmp/testflight/upload.log 2>&1
-BUILD_NUMBER=$(python3 - <<'PYBUILD'
-import plistlib
-p = '.build/testflight/Plenara.xcarchive/Products/Applications/Plenara.app/Info.plist'
-print(plistlib.load(open(p, 'rb'))['CFBundleVersion'])
-PYBUILD
+BUILD_NUMBER=$(python3 tool/read-build-number.py
 )
 python3 tool/testflight.py release "$BUILD_NUMBER"

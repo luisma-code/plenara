@@ -1,4 +1,5 @@
-const sharp = require('sharp');
+const storage = require('./storage.cjs');
+const sharp = storage.requireExternal('sharp');
 const width = 1800, height = 1530;
 const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#E9E5E6"/><text x="54" y="77" font-family="Georgia,serif" font-size="52" fill="#302C39">A little moment, easily remembered.</text><text x="54" y="128" font-family="Helvetica,sans-serif" font-size="24" fill="#716B78">Choose someone. Called, texted, or met. A few words, if you like.</text><text x="54" y="1497" font-family="Helvetica,sans-serif" font-size="20" fill="#716B78">PLENARA / NATIVE IPHONE CAPTURES / FICTIONAL PEOPLE</text></svg>`);
 (async () => {

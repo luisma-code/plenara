@@ -1,10 +1,12 @@
 """One configuration for Plenara's dedicated external verification simulator."""
+from storage_paths import configure_storage, BASE
+configure_storage()
 import os
 from pathlib import Path
 import shlex
 
 DEFAULT_ID = '24BF69CD-E43A-4D88-80ED-BBCFD6798C32'
-DEFAULT_SET = '/Volumes/MacExt/DeveloperData/projects/plenara/simulators'
+DEFAULT_SET = str(BASE / 'simulators')
 
 
 def settings():

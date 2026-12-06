@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Run exclusive negative controls; always restore source before a release build."""
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import json, subprocess
 source = Path('ios/Plenara/Editors.swift')

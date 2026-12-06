@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json
 paths=[Path('ios/Plenara')/name for name in ['Models.swift','HomeView.swift']]

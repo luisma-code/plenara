@@ -1,0 +1,8 @@
+{
+  "hardLinkCount": 2,
+  "oneFileAllocatedBytes": 8192,
+  "directoryAllocatedBytes": 0,
+  "correctUnionAllocatedBytes": 8192,
+  "brokenCounterAllocatedBytes": 16384,
+  "knownFaultDetected": true
+}

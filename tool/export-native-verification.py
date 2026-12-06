@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from storage_paths import configure_storage
+configure_storage()
 from pathlib import Path
 import subprocess,json,shutil,sys,hashlib,csv
 result=Path(sys.argv[1])
