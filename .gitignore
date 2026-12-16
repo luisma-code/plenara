@@ -1,0 +1,5 @@
+/v1/.build
+/v1/.tmp
+.DS_Store
+xcuserdata/
+*.xcuserstate

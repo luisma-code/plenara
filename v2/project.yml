@@ -1,0 +1,44 @@
+name: Plenara
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: 7V63BZ39HU
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: 1011
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Plenara:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plenara.plenaraApp
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_NSContactsUsageDescription: Choose people to add their names, numbers, birthdays and family details to Plenara.
+  Checks:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Plenara
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.plenara.v2.checks
+        TEST_TARGET_NAME: Plenara
+schemes:
+  Plenara:
+    build:
+      targets:
+        Plenara: all
+        Checks: [test]
+    test:
+      config: Release
+      targets: [Checks]
