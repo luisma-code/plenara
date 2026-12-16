@@ -52,6 +52,8 @@ final class Checks: XCTestCase {
         let kate = app.staticTexts.matching(NSPredicate(format:"label CONTAINS 'Kate'")).firstMatch
         XCTAssertTrue(kate.waitForExistence(timeout:8))
         kate.tap()
+        // Contacts runs out of process. Wait for iOS to finish handing back the selection.
+        XCTAssertTrue(app.navigationBars["Contacts"].waitForNonExistence(timeout:60))
         let field = app.textFields["Name"]
         XCTAssertTrue(field.waitForExistence(timeout:5))
         XCTAssertTrue((field.value as? String)?.contains("Kate") == true)

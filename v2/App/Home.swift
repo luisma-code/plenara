@@ -113,8 +113,8 @@ struct Home: View {
                             forPeople(book.people)
                         } else { occasions(dates) }
                     }
-                }.frame(maxWidth:.infinity,alignment:.leading).padding(.horizontal,20).padding(.bottom,32)
-            }.background(paper).foregroundStyle(ink).toolbar(.hidden,for:.navigationBar)
+                }.frame(maxWidth:560,alignment:.leading).padding(.horizontal,20).padding(.bottom,32)
+            }.frame(maxWidth:.infinity).background(paper).foregroundStyle(ink).toolbar(.hidden,for:.navigationBar)
             .navigationDestination(for:UUID.self) { id in Profile(id:id,sheet:$sheet) }
         }
         .sheet(item:$sheet) { item in

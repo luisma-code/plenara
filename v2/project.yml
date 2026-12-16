@@ -6,7 +6,7 @@ settings:
   base:
     DEVELOPMENT_TEAM: 7V63BZ39HU
     SWIFT_VERSION: "5.0"
-    TARGETED_DEVICE_FAMILY: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
     MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: 1011
     GENERATE_INFOPLIST_FILE: YES
@@ -21,6 +21,7 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_NSContactsUsageDescription: Choose people to add their names, numbers, birthdays and family details to Plenara.
   Checks:
